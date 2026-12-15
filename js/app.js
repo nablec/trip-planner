@@ -196,5 +196,5 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('input', e => { const t = e.target; if (t.dataset.cf) { (S.bk[t.dataset.cf] ??= {}).cf = t.value; save(); } });
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => { });
 boot().catch(err => { $('alertList').innerHTML = `<p class="empty">行程加载失败：${esc(err.message)}</p>`; });
