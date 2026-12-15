@@ -36,6 +36,8 @@ manifest.webmanifest  主屏安装配置
 | `days[].acts` | 受天气影响的项目 `{ type, place, name, when?, movable?, priority?, plan?, alt? }` |
 | `days[].deadline` | 时间判断，比如航班时间（`after` 之后为来得及），结果可在 `when` 里用 `deadlineOK` 引用 |
 | `bookings` | 预订项 `{ name, price, url?, when? }` |
+| `days[].photos` / `days[].map` | 当天照片 `[{ src, caption }]` 和路线地图 `{ src, caption, note? }`，图片放在 `trips/<id>/` 下；首次打开后会缓存，离线也能看 |
+| `cover` / `credits` | 页头封面图和图片署名 |
 | `budget.items` | `[名称, 金额, when?]` |
 | `when` | 条件，如 `{ "d27": ["A"] }`，表示方案 d27 选 A 时才出现 |
 

@@ -30,6 +30,9 @@ async function boot() {
   W = store.get('wx2:' + T.id);
   $('changes').innerHTML = (T.changes || []).map(c => `<li>${esc(c)}</li>`).join('');
   $('budgetNote').textContent = T.budget.note;
+  if (T.cover) { document.querySelector('header').style.backgroundImage = `linear-gradient(rgba(6,40,54,.72),rgba(6,40,54,.82)),url("${encodeURI(T.cover.src)}")`; }
+  if (T.credits) $('credits').innerHTML = `<details><summary>图片与地图署名</summary><p>${esc(T.credits.source || '')}；${esc(T.credits.maps || '')}。</p><ul>${(T.credits.photos || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`;
+  cacheMedia();
   $('sources').innerHTML = Object.values(T.places).filter(p => p.forecast).map(p => `<a href="${esc(p.forecast)}">${esc(p.name)}</a>`).join('、');
   render();
   jumpToToday();
@@ -163,14 +166,24 @@ function render() {
       const B = T.bookings[k], b = S.bk[k] || {};
       return `<div class="bk"><div class="nm"><span>${B.url ? `<a href="${esc(B.url)}">${esc(B.name)}</a>` : esc(B.name)}</span><span>${esc(B.price)}</span></div><div class="ctl"><select data-bk="${esc(k)}" aria-label="${esc(B.name)} 预订状态"><option value="">待订</option><option value="done"${b.st === 'done' ? ' selected' : ''}>已订</option><option value="hold"${b.st === 'hold' ? ' selected' : ''}>暂不订</option><option value="cancel"${b.st === 'cancel' ? ' selected' : ''}>已取消</option></select><input data-cf="${esc(k)}" placeholder="确认号 / 集合时间" value="${esc(b.cf)}" aria-label="${esc(B.name)} 确认号"></div></div>`;
     }).join('');
+    const ph = (D.photos || []).map(p => `<figure class="ph"><button class="zoom" data-src="${esc(p.src)}" data-cap="${esc(p.caption)}" aria-label="放大：${esc(p.caption)}"><img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy" decoding="async"></button><figcaption>${esc(p.caption)}</figcaption></figure>`).join('');
+    const mp = D.map ? `<figure class="mp"><button class="zoom" data-src="${esc(D.map.src)}" data-cap="${esc(D.map.caption + (D.map.note ? '；' + D.map.note : ''))}" aria-label="放大地图"><img src="${esc(D.map.src)}" alt="${esc(md(D.date))} 路线地图" loading="lazy" decoding="async"></button><figcaption>${esc(D.map.caption)}${D.map.note ? `<span class="mnote">${esc(D.map.note)}</span>` : ''}</figcaption></figure>` : '';
+    const media = ph || mp ? `<div class="media${(D.photos || []).length === 1 ? ' one' : ''}">${ph}${mp}</div>` : '';
     return `<article class="day" id="day${i + 1}"><div class="dh"><span class="dn">DAY ${i + 1} · ${md(D.date)} ${wk(D.date)}</span><h3>${esc(D.title)}</h3><span class="out">${esc(D.out)}</span>${D.lv >= 0 ? `<span class="pill l${D.lv}">${['天气适合', '注意天气', '高风险'][D.lv]}</span>` : '<span class="pill lx">预报未出</span>'}</div>
-    <div class="db"><div class="sched">${rows}</div><div class="side">${ch}${dl}<div class="wx">${wl}</div>${rk}${bk}</div></div></article>`;
+    ${media}<div class="db"><div class="sched">${rows}</div><div class="side">${ch}${dl}<div class="wx">${wl}</div>${rk}${bk}</div></div></article>`;
   }).join('');
 
   const items = T.budget.items.filter(x => on(x[2], c)), tot = items.reduce((a, x) => a + x[1], 0);
   $('total').textContent = (T.currency || '$') + tot.toLocaleString();
   $('budget').innerHTML = items.map(x => `<div class="br"><span>${esc(x[0])}</span><span>$${x[1]}</span></div>`).join('');
   $('check').innerHTML = T.checklist.map(x => `<label><input type="checkbox" data-ck="${esc(x[0])}"${S.ck[x[0]] ? ' checked' : ''}><span class="${S.ck[x[0]] ? 'done' : ''}">${esc(x[1])}</span></label>`).join('');
+}
+
+// 把行程图片存进缓存，没信号时也能看地图
+function cacheMedia() {
+  if (!('caches' in window)) return;
+  const urls = [T.cover && T.cover.src, ...T.days.flatMap(D => [...(D.photos || []).map(p => p.src), D.map && D.map.src])].filter(Boolean);
+  caches.open('trip-media').then(c => Promise.all(urls.map(u => c.match(u).then(m => m || c.add(u).catch(() => { }))))).catch(() => { });
 }
 
 function jumpToToday() {
@@ -187,6 +200,9 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-ch]');
   if (b) { S[b.dataset.ch] = b.dataset.v; save(); render(); refocus(`[data-ch="${b.dataset.ch}"][data-v="${b.dataset.v}"]`); }
   if (e.target.id === 'refresh') loadWeather(true);
+  const z = e.target.closest('.zoom');
+  if (z) { $('lbImg').src = z.dataset.src; $('lbImg').alt = z.dataset.cap; $('lbCap').textContent = z.dataset.cap; $('lb').showModal(); }
+  if (e.target.id === 'lb' || e.target.id === 'lbClose') $('lb').close();
 });
 document.addEventListener('change', e => {
   const t = e.target;

@@ -25,7 +25,7 @@ button,select,input{font:inherit;font-size:16px}
 .pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:700}
 .l0{background:var(--okbg);color:var(--ok)}.l1{background:var(--warnbg);color:var(--warn)}.l2{background:var(--badbg);color:var(--bad)}.lx{background:var(--line);color:var(--mute)}
 .scroll{overflow-x:auto}.empty{color:var(--mute)}
-header{background:var(--lake);color:#fff;padding:calc(26px + env(safe-area-inset-top)) 0 0}
+header{background:var(--lake) center/cover;color:#fff;padding:calc(26px + env(safe-area-inset-top)) 0 0}
 header h1{font-size:clamp(30px,6vw,52px);font-weight:900}
 header .sub{opacity:.85;margin:8px 0 18px}
 .stat{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:15px;margin-bottom:18px;align-items:flex-end}
@@ -71,6 +71,17 @@ header .sub{opacity:.85;margin:8px 0 18px}
 .ck label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
 .ck input{width:20px;height:20px;margin-top:3px;flex:none}.ck .done{color:var(--mute);text-decoration:line-through}
 ul.chg{padding-left:20px;margin:0}ul.chg li{margin:6px 0}
+.media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:8px 12px;padding:12px 18px 0;align-items:start;grid-template-rows:auto 1fr}
+.media .ph{grid-column:1}.media .mp{grid-column:2;grid-row:1/span 2}
+@media(max-width:760px){.media{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}.media .ph{grid-column:auto}.media .mp{grid-column:1/-1;grid-row:auto}.media.one .ph{grid-column:1/-1}}
+.media figure{margin:0}.media .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden}
+.media img{display:block;width:100%;height:160px;object-fit:cover}.media .mp img{height:auto;aspect-ratio:825/570;object-fit:contain;background:var(--side)}
+@media(max-width:760px){.media img{height:110px}}
+.media figcaption{font-size:13px;color:var(--mute);margin-top:4px}.mnote{display:block;color:var(--warn)}
+dialog#lb{border:0;padding:0;max-width:min(96vw,1100px);background:var(--card);color:var(--ink);border-radius:12px}
+dialog#lb::backdrop{background:rgba(0,0,0,.75)}#lb img{display:block;max-width:100%;max-height:80vh;margin:0 auto}
+#lb p{margin:8px 14px 12px;font-size:14px}#lbClose{position:absolute;right:8px;top:8px;min-width:44px;min-height:44px;border:0;border-radius:22px;background:rgba(0,0,0,.6);color:#fff;font-size:20px;cursor:pointer}
+#credits ul{margin:6px 0;padding-left:20px;font-size:13px}#credits summary{cursor:pointer;min-height:32px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -127,8 +138,10 @@ ul.chg{padding-left:20px;margin:0}ul.chg li{margin:6px 0}
     <ul class="chg" id="changes"></ul>
   </div>
   <p class="empty" style="font-size:13px;margin-top:14px">天气数据来自 <a href="https://open-meteo.com/">Open-Meteo</a>（CC BY 4.0）。官方预报：<span id="sources"></span>（MetService）。价格为官网一人价，以下单页为准。预订状态和确认号只保存在这台设备的浏览器里。</p>
+  <div class="empty" id="credits" style="font-size:13px"></div>
 </div></section>
 
+<dialog id="lb"><button id="lbClose" aria-label="关闭">×</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>
