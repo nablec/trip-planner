@@ -1,0 +1,157 @@
+{
+  "id": "queenstown-2026",
+  "title": "皇后镇 12 日",
+  "subtitle": "2026.12.23 – 2027.1.3 · 一人 · 不开车 · 住 Jacks Point",
+  "start": "2026-12-23",
+  "end": "2027-01-03",
+  "timezone": "Pacific/Auckland",
+  "currency": "NZ$",
+  "flexDay": "2026-12-30",
+  "places": {
+    "qt": { "name": "皇后镇", "lat": -45.0312, "lon": 168.6626, "forecast": "https://www.metservice.com/towns-cities/locations/queenstown" },
+    "milford": { "name": "米尔福德峡湾", "lat": -44.6414, "lon": 167.8974, "forecast": "https://www.metservice.com/towns-cities/locations/milford-sound" },
+    "glenorchy": { "name": "Glenorchy", "lat": -44.8466, "lon": 168.3886 },
+    "wanaka": { "name": "瓦纳卡", "lat": -44.6977, "lon": 169.136, "forecast": "https://www.metservice.com/towns-cities/locations/wanaka" },
+    "mtcook": { "name": "库克山村", "lat": -43.7342, "lon": 170.096 }
+  },
+  "defaults": { "sky": "no", "xmas": "A", "d27": "A", "d30": "A", "nye": "free" },
+  "days": [
+    {
+      "date": "2026-12-23", "title": "抵达 · 坐公交回住处", "out": "不用早起",
+      "rows": [["抵达", "机场 Paper Plus 买 Bee Card（$5）并充值"], ["路线", "Route 1 到 Frankton 换乘站，转 Route 4 到 Howden Dr 站；或打车约 15 分钟"], ["傍晚", "Frankton 超市大采购：圣诞当天没公交，超市也关门"], ["晚上", "住处休息、倒时差"]],
+      "acts": [{ "type": "arrival", "place": "qt", "name": "抵达" }],
+      "bookings": ["bee"]
+    },
+    {
+      "date": "2026-12-24", "title": "跳伞（待定）+ Skyline · 平安夜", "out": "出门 8:00（不跳伞 10:00）",
+      "rows": [["早上", "跳伞：坐 8:00 的 Route 4（8:33 到市区）赶 9:00 场；不跳就 10:00 再出门"], ["上午", "NZONE 门店集合约 3.5 小时；不跳就逛湖边、吃早午餐"], ["下午", "Skyline 缆车 + Luge 滑车"], ["晚上", "平安夜晚餐；市区末班 Route 4 约 22:09"], ["提示", "跳伞订能免费改期的场次，取消了就挪到 12.30 机动日", true]],
+      "choice": { "key": "sky", "options": [["no", "不跳"], ["9k", "9,000 英尺"], ["15k", "15,000 英尺"]] },
+      "acts": [
+        { "type": "skydive", "place": "qt", "name": "跳伞", "when": { "sky": ["9k", "15k"] }, "movable": true, "plan": "NZONE 出发前 4 个工作小时外可免费改期", "alt": "跳伞因天气取消会退款，这次就不跳" },
+        { "type": "cable_car", "place": "qt", "name": "Skyline 缆车 + Luge" }
+      ],
+      "bookings": ["skydive", "skyline"]
+    },
+    {
+      "date": "2026-12-25", "title": "圣诞节 · 二选一", "out": "不用早起（方案 B 约车 10:00）",
+      "rows": [["注意", "全城公交停运，超市和多数商店关门；跳伞、Shotover Jet 休息"], ["方案 A", "在住处休息，用 12.23 买的食材做圣诞大餐"], ["方案 B", "约车进城：湖边野餐，晚上 Crowne Plaza 湖景圣诞自助（需提前订）"], ["调整", "删掉了 KJet 喷射艇，12.28 的 Dart River 已经包含喷射艇体验", true]],
+      "choice": { "key": "xmas", "options": [["A", "A 在家"], ["B", "B 进城"]] },
+      "acts": [{ "type": "outdoor_meal", "place": "qt", "name": "湖边野餐", "when": { "xmas": ["B"] }, "plan": "改成市区室内用餐" }],
+      "bookings": ["xmas", "taxi25"]
+    },
+    {
+      "date": "2026-12-26", "title": "米尔福德峡湾", "out": "早起 · 出门 6:00",
+      "rows": [["清晨", "6:00 首班 Route 4，6:30 到市区；订 7:00 出发的场次（6:30 场要约车）"], ["全天", "Cheeky Kiwi 小团约 13 小时，集合时间以确认单为准"], ["中午", "峡湾游船，看 Mitre Peak 和瀑布"], ["晚上", "回到市区，坐 Route 4 回住处"], ["提示", "订能免费取消的团；峡湾大雨封路就改到 12.30", true]],
+      "acts": [{ "type": "fjord_cruise", "place": "milford", "name": "米尔福德峡湾", "movable": true, "priority": 1, "plan": "先问 Cheeky Kiwi 能否免费改期", "alt": "退款，这天改成 Skyline + Kiwi Park" }],
+      "bookings": ["milford"]
+    },
+    {
+      "date": "2026-12-27", "title": "Arrowtown + 下午三选一", "out": "出门 9:00",
+      "rows": [["上午", "9:00 的 Route 4 直达 Arrowtown，约 9:55 到，不用换乘"], ["中午", "农夫市集（周日 10:00–14:00）、华人淘金者旧居"], ["方案 A", "下午 Gibbston 酒庄团（含接送）"], ["方案 B", "下午电动自行车向导团 14:30 场，约 3 小时，沿河骑到湖边（从 12.28 挪来，集合点以确认单为准）", true], ["方案 C", "回市区，湖边喝咖啡、逛街"]],
+      "choice": { "key": "d27", "options": [["A", "A 酒庄"], ["B", "B 电动车"], ["C", "C 自由"]] },
+      "acts": [
+        { "type": "market", "place": "qt", "name": "Arrowtown 农夫市集" },
+        { "type": "wine_tour", "place": "qt", "name": "Gibbston 酒庄团", "when": { "d27": ["A"] } },
+        { "type": "bike", "place": "qt", "name": "电动自行车", "when": { "d27": ["B"] }, "plan": "下午改选酒庄团（方案 A）" }
+      ],
+      "bookings": ["wine", "ebike"]
+    },
+    {
+      "date": "2026-12-28", "title": "Dart River 喷射艇 · 下午休息", "out": "早起 · 出门 6:30",
+      "rows": [["早上", "6:30 的 Route 4（7:01 到市区），到 The Station 赶 7:40 的接驳"], ["上午", "荒野喷射艇约 2 小时，深入《指环王》取景地 Paradise，中午回到市区"], ["下午", "不排项目：Queenstown Gardens 散步、早点回住处", true], ["注意", "公共假日（顺延），餐厅常加收约 15%"]],
+      "acts": [{ "type": "river_jetboat", "place": "glenorchy", "name": "Dart River 喷射艇", "movable": true, "priority": 3, "plan": "先问 Dart River 能否免费改期", "alt": "退款，改坐 TSS Earnslaw 或去 Arrowtown 半日" }],
+      "bookings": ["dart"]
+    },
+    {
+      "date": "2026-12-29", "title": "瓦纳卡一日游", "out": "出门 9:00",
+      "rows": [["早上", "9:00 的 Route 4，约 10:00 在市区集合（以确认单为准）"], ["上午", "跟团翻越皇冠山路，停 Cardrona 老酒店"], ["中午", "瓦纳卡湖那棵树、湖边自由活动"], ["傍晚", "回市区，Route 4 回住处"]],
+      "acts": [{ "type": "scenic_tour", "place": "wanaka", "name": "瓦纳卡一日游", "movable": true, "priority": 4, "plan": "和 12.30 对调", "alt": "退款，改去 Arrowtown 半日" }],
+      "bookings": ["wanaka"]
+    },
+    {
+      "date": "2026-12-30", "title": "机动日：补天气取消的项目，或休息 / 库克山", "out": "看安排（库克山 6:05 约车）",
+      "rows": [["优先", "前面的跳伞、米尔福德、Dart River 若因天气取消，先补到这天", true], ["方案 A", "休息：睡到自然醒，下午 Route 4 进城喝咖啡"], ["方案 B", "库克山小团：6:30 发团，6:05 约车；约 12 小时，途经普卡基湖，参观高山中心（不走步道）"], ["提示", "库克山团晚点订，看到预报再决定；回市区留意 22:09 的末班车", true]],
+      "choice": { "key": "d30", "options": [["A", "A 休息"], ["B", "B 库克山"]] },
+      "acts": [{ "type": "mountain_view", "place": "mtcook", "name": "库克山", "when": { "d30": ["B"] }, "plan": "选方案 A 休息日，退掉库克山团" }],
+      "bookings": ["mtcook"]
+    },
+    {
+      "date": "2026-12-31", "title": "跨年夜", "out": "不用早起",
+      "rows": [["上午", "睡到自然醒；原来的 Shotover Jet 已删除", true], ["下午", "进城逛湖边、Queenstown Gardens"], ["傍晚", "湖滨 Earnslaw Park 免费跨年活动"], ["零点", "湖上烟花；末班车 22:09 已过"], ["回程", "建议市区订一晚住宿，或提前约好回程车", true]],
+      "choice": { "key": "nye", "options": [["free", "湖边看"], ["deck", "观景阳台 $40"]] },
+      "acts": [{ "type": "fireworks", "place": "qt", "name": "跨年烟花", "plan": "烟花照常就去；暴雨就在 Crowne Plaza 观景阳台看" }],
+      "bookings": ["nyeback", "deck"]
+    },
+    {
+      "date": "2027-01-01", "title": "元旦 · 家门口徒步 + 鲨鱼艇", "out": "出门 10:00",
+      "rows": [["上午", "从住处步行约 10 分钟到 Jack's Point 步道"], ["徒步", "走到湖边再原路返回，来回约 1–2 小时；有陡坡，随时可折返"], ["下午", "Route 4 进城（元旦照常开），湖滨 Earnslaw Park 坐 Hydro Attack 鲨鱼艇"], ["晚上", "湖边吃饭，Route 4 回住处"]],
+      "acts": [
+        { "type": "hike", "place": "qt", "name": "Jack's Point 徒步", "plan": "改成湖滨散步，徒步挪到天气好的傍晚（22 点左右才天黑）" },
+        { "type": "small_boat", "place": "qt", "name": "Hydro Attack 鲨鱼艇", "plan": "鲨鱼艇停开会退款；下午改坐 Skyline 或逛 Queenstown Gardens" }
+      ],
+      "bookings": ["hydro"]
+    },
+    {
+      "date": "2027-01-02", "title": "飞碟射击 + 蒸汽船农场", "out": "出门 8:00",
+      "rows": [["早上", "8:00 的 Route 4（8:33 到市区），Athol St 坐 Oxbow 接驳（约 30 分钟）"], ["上午", "Oxbow 飞碟射击 45 分钟，教练一对一"], ["下午", "14:00 的 TSS Earnslaw（提前 20 分钟报到），Walter Peak 农场约 3.5 小时"], ["傍晚", "回城后 Route 4 回住处"]],
+      "acts": [{ "type": "shooting", "place": "qt", "name": "Oxbow 飞碟射击" }, { "type": "steamship", "place": "qt", "name": "TSS Earnslaw 蒸汽船" }],
+      "bookings": ["oxbow", "earnslaw"]
+    },
+    {
+      "date": "2027-01-03", "title": "Kiwi Park · 离开", "out": "看航班时间",
+      "rows": [["早上", "8:30 的 Route 4（9:03 到市区），步行到 Kiwi Park"], ["上午", "9:00–9:50 入园，10:00 看几维鸟展示"], ["中午", "约 11:30 回到住处取行李"], ["离开", "Route 4 到 Frankton 换乘 Route 1 去机场，或打车约 15 分钟"]],
+      "deadline": { "label": "航班起飞时间", "after": "14:30", "hint": "填入后判断来不来得及去 Kiwi Park（国际航班要提前约 2 小时到机场）", "ok": "14:30 以后起飞，来得及：Kiwi Park → 11:30 回住处取行李 → 12:00 去机场", "bad": "起飞太早，建议不去 Kiwi Park：上午在家门口散步，直接去机场" },
+      "acts": [{ "type": "indoor", "place": "qt", "name": "Kiwi Park", "when": { "deadlineOK": ["yes", "unknown"] } }],
+      "bookings": ["kiwi"]
+    }
+  ],
+  "bookings": {
+    "bee": { "name": "Bee Card 公交卡", "price": "$5 + 每程 $2.50" },
+    "skydive": { "name": "NZONE 跳伞", "price": "$359 / $549", "when": { "sky": ["9k", "15k"] }, "url": "https://www.nzone.biz" },
+    "skyline": { "name": "Skyline 缆车 + Luge", "price": "$99–140", "url": "https://www.skyline.co.nz/en/queenstown/" },
+    "xmas": { "name": "Crowne Plaza 圣诞自助", "price": "$259", "when": { "xmas": ["B"] } },
+    "taxi25": { "name": "圣诞往返约车", "price": "车费另计", "when": { "xmas": ["B"] } },
+    "milford": { "name": "Cheeky Kiwi 米尔福德团", "price": "$369" },
+    "wine": { "name": "Gibbston 酒庄团", "price": "约 $179", "when": { "d27": ["A"] } },
+    "ebike": { "name": "电动车 Ride to the Lake", "price": "$225 起", "when": { "d27": ["B"] } },
+    "dart": { "name": "Dart River 喷射艇", "price": "$399", "url": "https://www.dartriver.co.nz" },
+    "wanaka": { "name": "瓦纳卡一日游", "price": "$199" },
+    "mtcook": { "name": "库克山小团 + 高山中心", "price": "$279 + $29", "when": { "d30": ["B"] } },
+    "nyeback": { "name": "跨年回程车 / 市区住宿", "price": "另计" },
+    "deck": { "name": "Crowne Plaza 观景阳台", "price": "$40", "when": { "nye": ["deck"] } },
+    "hydro": { "name": "Hydro Attack 鲨鱼艇", "price": "$155–199" },
+    "oxbow": { "name": "Oxbow 射击 + 接驳", "price": "$149 + $30" },
+    "earnslaw": { "name": "TSS Earnslaw + 农场", "price": "$149" },
+    "kiwi": { "name": "Kiwi Park", "price": "$37–60", "when": { "deadlineOK": ["yes", "unknown"] } }
+  },
+  "budget": {
+    "note": "只算活动门票和公交，按你选的方案实时计算；不含机票、住宿、餐饮、打车。",
+    "items": [
+      ["Skyline 缆车 + Luge", 140], ["米尔福德峡湾团", 369], ["Dart River 喷射艇", 399], ["瓦纳卡一日游", 199],
+      ["Hydro Attack 鲨鱼艇", 199], ["Oxbow 射击 + 接驳", 179], ["蒸汽船 + 农场", 149], ["公交 Bee Card + 约 24 程", 65],
+      ["Kiwi Park", 60, { "deadlineOK": ["yes", "unknown"] }],
+      ["跳伞 9,000 英尺", 359, { "sky": ["9k"] }], ["跳伞 15,000 英尺", 549, { "sky": ["15k"] }],
+      ["Crowne Plaza 圣诞自助", 259, { "xmas": ["B"] }],
+      ["Gibbston 酒庄团", 179, { "d27": ["A"] }], ["电动自行车向导团", 225, { "d27": ["B"] }],
+      ["库克山小团 + 高山中心", 308, { "d30": ["B"] }], ["跨年观景阳台", 40, { "nye": ["deck"] }]
+    ]
+  },
+  "checklist": [
+    ["visa", "新西兰访客签证已获批（中国护照需提前申请）"],
+    ["nztd", "出发前 24 小时内填好 NZTD 入境申报（travellerdeclaration.govt.nz 或 App）"],
+    ["ins", "旅行保险，确认覆盖跳伞、喷射艇等项目"],
+    ["taxi", "12.25（方案 B）和 12.31 回程的车已约好，或已订市区住宿"],
+    ["conf", "所有确认单截图保存在手机相册"],
+    ["esim", "eSIM / 流量卡、离线地图"],
+    ["warm", "抓绒或薄羽绒、防水外套、防晒霜、墨镜"]
+  ],
+  "coldTip": "6 点多出门的那几天（12.26、12.28、12.30）带抓绒或薄羽绒",
+  "changes": [
+    "喷射艇去重：删掉 12.31 的 Shotover Jet 和 12.25 方案 B 的 KJet，只留风景更独特的 Dart River（12.28），省约 NZ$170。",
+    "12.30 改为机动日：跳伞、米尔福德、Dart River 任何一项因天气取消，优先改到这天；都顺利再选休息或库克山。",
+    "12.28 减负：只做 Dart River；电动自行车挪到 12.27 下午，和酒庄团二选一。",
+    "1.3 按航班定：填入航班时间，判断来不来得及去 Kiwi Park。",
+    "修正气温：近期预报白天约 10–20°C、清晨 3–6°C，比原版写的 20–30°C 冷不少。",
+    "补充出发前清单：签证、NZTD 入境申报、保险、约车等。"
+  ]
+}

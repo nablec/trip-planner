@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>天气联动行程</title>
+<meta name="description" content="按天排好的旅行行程，自动接入当地天气预报，提示怕天气的项目风险，并给出改期建议。">
+<meta name="theme-color" content="#0a5c7a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="行程">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f7,#071a22);--card:light-dark(#fff,#0d2732);--ink:light-dark(#10232b,#e6eff1);--mute:light-dark(#55707a,#93aeb7);--line:light-dark(#dbe5e8,#1c3b48);--side:light-dark(#f0f5f6,#0a2029);--lake:#0a5c7a;--lake2:light-dark(#0a5c7a,#5fb8d6);--ok:light-dark(#1d7a4c,#5fd39a);--warn:light-dark(#b35c00,#ffb45c);--bad:light-dark(#c4262e,#ff7b80);--warnbg:light-dark(#fff3e3,#33230d);--badbg:light-dark(#fde8e9,#3a1418);--okbg:light-dark(#e6f4ec,#0f2e20)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:"Songti SC","Noto Serif SC",serif;line-height:1.15;margin:0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:14px}
+a{color:var(--lake2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}
+section{padding:34px 0}
+button,select,input{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:700}
+.l0{background:var(--okbg);color:var(--ok)}.l1{background:var(--warnbg);color:var(--warn)}.l2{background:var(--badbg);color:var(--bad)}.lx{background:var(--line);color:var(--mute)}
+.scroll{overflow-x:auto}.empty{color:var(--mute)}
+header{background:var(--lake);color:#fff;padding:calc(26px + env(safe-area-inset-top)) 0 0}
+header h1{font-size:clamp(30px,6vw,52px);font-weight:900}
+header .sub{opacity:.85;margin:8px 0 18px}
+.stat{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:15px;margin-bottom:18px;align-items:flex-end}
+.stat b{font-size:22px;display:block}
+.hbtn{background:#fff;color:var(--lake);border:0;border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700;cursor:pointer}
+#pick{border-radius:10px;border:0;padding:8px;min-height:44px;margin-bottom:12px}
+.mtn{display:block;width:100%;height:60px}
+.al{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.ac{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.ac.l2{border-color:var(--bad)}.ac.l1{border-color:var(--warn)}
+.ac h3{font-size:18px;margin:6px 0}.ac p{margin:6px 0;font-size:15px}
+.sug{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}.sug b{color:var(--lake2)}
+.strip{display:grid;gap:6px;padding-bottom:6px}
+.sd{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;font-size:13px;text-decoration:none;color:inherit;display:block}
+.sd b{display:block;font-size:15px}.sd .t{font-size:17px;font-weight:700;margin:4px 0}.sd.today{outline:3px solid var(--lake2)}
+.bar{height:6px;border-radius:3px;margin-top:6px}.bar.l0{background:var(--ok)}.bar.l1{background:var(--warn)}.bar.l2{background:var(--bad)}.bar.lx{background:var(--line)}
+.days{display:grid;gap:16px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;scroll-margin-top:12px}
+.dh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dn{font-weight:700;color:var(--lake2);font-size:14px}.dh h3{font-size:21px;flex:1 1 220px}.out{font-size:14px;color:var(--mute)}
+.db{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+@media(max-width:760px){.db{grid-template-columns:minmax(0,1fr)}}
+.sched{padding:14px 18px}.side{padding:14px 18px;background:var(--side)}
+.row{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;padding:5px 0;font-size:15px}
+.row span{color:var(--mute);font-size:14px}.row p{margin:0}
+.row.new p::after{content:"已调整";margin-left:6px;font-size:12px;color:var(--lake2);border:1px solid var(--lake2);border-radius:5px;padding:0 4px}
+.wx{font-size:14px;margin-bottom:10px}.wx div{margin:3px 0}
+.choice{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.choice button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.choice button[aria-pressed=true]{background:var(--lake);color:#fff;border-color:var(--lake)}
+.bk{border-top:1px dashed var(--line);padding:8px 0;font-size:14px}
+.bk .nm{display:flex;justify-content:space-between;gap:8px;font-weight:500}
+.bk .ctl{display:flex;gap:6px;margin-top:6px}
+.bk select,.bk input,.flight input{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 8px;min-height:40px}
+.bk input{flex:1}
+.risk{margin:8px 0;padding:9px 11px;border-radius:10px;font-size:14px}.risk.l1{background:var(--warnbg)}.risk.l2{background:var(--badbg)}
+.okl{font-size:14px;color:var(--ok)}
+.flight{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.hint{font-size:14px;margin:4px 0 10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.big{font-family:"Songti SC","Noto Serif SC",serif;font-size:42px;font-weight:900;color:var(--lake2);line-height:1}
+.br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ck label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.ck input{width:20px;height:20px;margin-top:3px;flex:none}.ck .done{color:var(--mute);text-decoration:line-through}
+ul.chg{padding-left:20px;margin:0}ul.chg li{margin:6px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <select id="pick" hidden aria-label="切换行程"></select>
+    <h1 id="title">天气联动行程</h1>
+    <p class="sub" id="sub">正在载入……</p>
+    <div class="stat">
+      <div><b id="cd">—</b><span id="cdl">距出发</span></div>
+      <div><b id="nAlert">—</b>条天气预警</div>
+      <div><b id="nBook">—</b>项已预订</div>
+      <div><b id="upd">—</b>天气更新于</div>
+      <button class="hbtn" id="refresh">刷新天气</button>
+    </div>
+  </div>
+  <svg class="mtn" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L0 34 L120 14 L210 40 L330 4 L430 32 L520 18 L640 46 L760 8 L880 38 L980 22 L1090 42 L1200 16 L1200 60Z" fill="var(--bg)"/></svg>
+</header>
+
+<section style="padding-top:18px"><div class="wrap">
+  <h2>预警与调整建议</h2>
+  <p class="empty" id="wxNote"></p>
+  <div class="al" id="alertList"><p class="empty">正在读取天气……</p></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>每天天气一览</h2>
+  <div class="scroll"><div class="strip" id="strip"></div></div>
+  <p class="empty" style="font-size:14px">每次打开都会取最新预报（最远 16 天）；没网时显示上次的缓存。没出预报的日子是灰色。点日期跳到当天。</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>每日安排</h2>
+  <div class="days" id="days"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap two">
+  <div class="box">
+    <h2>活动预算（一人）</h2>
+    <div class="big" id="total">—</div>
+    <p class="empty" style="font-size:14px;margin:6px 0 12px" id="budgetNote"></p>
+    <div id="budget"></div>
+  </div>
+  <div class="box ck">
+    <h2>出发前清单</h2>
+    <div id="check"></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="box">
+    <h2>和原版行程相比改了什么</h2>
+    <ul class="chg" id="changes"></ul>
+  </div>
+  <p class="empty" style="font-size:13px;margin-top:14px">天气数据来自 <a href="https://open-meteo.com/">Open-Meteo</a>（CC BY 4.0）。官方预报：<span id="sources"></span>（MetService）。价格为官网一人价，以下单页为准。预订状态和确认号只保存在这台设备的浏览器里。</p>
+</div></section>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
