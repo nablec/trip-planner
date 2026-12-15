@@ -27,7 +27,7 @@ async function boot() {
     $('pick').onchange = e => { location.search = '?trip=' + encodeURIComponent(e.target.value); };
   }
   S = Object.assign({ bk: {}, ck: {}, deadline: '' }, T.defaults, store.get('state:' + T.id) || {});
-  W = store.get('wx:' + T.id);
+  W = store.get('wx2:' + T.id);
   $('changes').innerHTML = (T.changes || []).map(c => `<li>${esc(c)}</li>`).join('');
   $('budgetNote').textContent = T.budget.note;
   $('sources').innerHTML = Object.values(T.places).filter(p => p.forecast).map(p => `<a href="${esc(p.forecast)}">${esc(p.name)}</a>`).join('、');
@@ -56,14 +56,15 @@ async function loadWeather(force) {
     const places = {};
     keys.forEach((k, i) => {
       const d = j[i].daily;
-      places[k] = d.time.map((date, n) => ({
+      // 预报最后一两天常常数据不全（为 null），这种日子当作“预报未出”
+      places[k] = d.time.map((date, n) => d.temperature_2m_max[n] == null || d.temperature_2m_min[n] == null ? null : ({
         date, hi: d.temperature_2m_max[n], lo: d.temperature_2m_min[n],
         p: d.precipitation_probability_max[n] ?? 0, mm: d.precipitation_sum[n] ?? 0,
-        g: Math.round(d.wind_gusts_10m_max[n] ?? 0), c: wmo(d.weather_code[n])
-      }));
+        g: Math.round(d.wind_gusts_10m_max[n] ?? 0), c: wmo(d.weather_code[n] ?? 3)
+      })).filter(Boolean);
     });
     W = { ts: Date.now(), places };
-    store.set('wx:' + T.id, W);
+    store.set('wx2:' + T.id, W);
     wxState = 'ok';
   } catch (e) {
     wxState = W ? 'stale' : 'fail';

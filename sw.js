@@ -1,5 +1,5 @@
 // 离线缓存：应用外壳先用缓存、后台更新，行程数据 network-first。天气由页面自己缓存。
-const V = 'trip-v1';
+const V = 'trip-v2';
 const SHELL = ['./', 'index.html', 'js/app.js', 'js/rules.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'trips/index.json'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
